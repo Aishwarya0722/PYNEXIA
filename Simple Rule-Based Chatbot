@@ -1,0 +1,134 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyMIY4exHysyfTSrpoLsOcl3",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/Aishwarya0722/PYNEXIA/blob/main/Simple%20Rule-Based%20Chatbot\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "SAEGm6IvQAFF",
+        "outputId": "3e4e0e40-d502-4365-861f-0c2973ac73be"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "ChatBot: Hello! Welcome to my chatbot.\n",
+            "ChatBot: Type 'bye' to exit.\n",
+            "\n",
+            "You: hi\n",
+            "ChatBot: Hey! How are you?\n",
+            "You: fine\n",
+            "ChatBot: Sorry, I don't understand. Can you rephrase?\n"
+          ]
+        }
+      ],
+      "source": [
+        "\n",
+        "import re\n",
+        "import random\n",
+        "\n",
+        "# Predefined chatbot responses\n",
+        "responses = {\n",
+        "    \"greeting\": [\n",
+        "        \"Hello! How can I help you?\",\n",
+        "        \"Hi! Nice to meet you!\",\n",
+        "        \"Hey! How are you?\"\n",
+        "    ],\n",
+        "    \"name\": [\n",
+        "        \"I am a simple rule-based chatbot.\",\n",
+        "        \"You can call me ChatBot!\"\n",
+        "    ],\n",
+        "    \"how_are_you\": [\n",
+        "        \"I am doing great! How about you?\",\n",
+        "        \"I'm fine. Thanks for asking!\"\n",
+        "    ],\n",
+        "    \"help\": [\n",
+        "        \"Sure! Tell me what you need help with.\",\n",
+        "        \"I am here to help you.\"\n",
+        "    ],\n",
+        "    \"thanks\": [\n",
+        "        \"You're welcome!\",\n",
+        "        \"Happy to help!\",\n",
+        "        \"My pleasure!\"\n",
+        "    ],\n",
+        "    \"goodbye\": [\n",
+        "        \"Goodbye! Have a nice day!\",\n",
+        "        \"See you again!\"\n",
+        "    ]\n",
+        "}\n",
+        "\n",
+        "# Keyword patterns\n",
+        "patterns = {\n",
+        "    \"greeting\": r\"\\b(hello|hi|hey)\\b\",\n",
+        "    \"name\": r\"\\b(name|who are you)\\b\",\n",
+        "    \"how_are_you\": r\"\\b(how are you|how r u)\\b\",\n",
+        "    \"help\": r\"\\b(help|support)\\b\",\n",
+        "    \"thanks\": r\"\\b(thanks|thank you)\\b\",\n",
+        "    \"goodbye\": r\"\\b(bye|goodbye|exit)\\b\"\n",
+        "}\n",
+        "\n",
+        "print(\"ChatBot: Hello! Welcome to my chatbot.\")\n",
+        "print(\"ChatBot: Type 'bye' to exit.\\n\")\n",
+        "\n",
+        "while True:\n",
+        "\n",
+        "    user_input = input(\"You: \")\n",
+        "\n",
+        "    # Clean input\n",
+        "    text = user_input.lower().strip()\n",
+        "    text = re.sub(r\"[^\\w\\s]\", \"\", text)\n",
+        "\n",
+        "    # Match keywords\n",
+        "    matched = False\n",
+        "\n",
+        "    for intent, pattern in patterns.items():\n",
+        "        if re.search(pattern, text):\n",
+        "\n",
+        "            reply = random.choice(responses[intent])\n",
+        "            print(\"ChatBot:\", reply)\n",
+        "\n",
+        "            matched = True\n",
+        "\n",
+        "            if intent == \"goodbye\":\n",
+        "                break\n",
+        "\n",
+        "            break\n",
+        "\n",
+        "    if matched and intent == \"goodbye\":\n",
+        "        break\n",
+        "\n",
+        "    if not matched:\n",
+        "        print(\"ChatBot: Sorry, I don't understand. Can you rephrase?\")\n"
+      ]
+    }
+  ]
+}
